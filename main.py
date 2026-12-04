@@ -1,8 +1,10 @@
 daftar_tugas = []
 
+# bagian fairuz validasi judul
 def validasi_judul(judul):
     return len(judul.strip()) > 0
 
+# bagian fairuz tandai selesai
 def tandai_selesai(nomor):
     if 1 <= nomor <= len(daftar_tugas):
         daftar_tugas[nomor - 1]["selesai"] = True
@@ -27,3 +29,11 @@ def tampilkan_tugas():
     for i, tugas in enumerate(daftar_tugas, start = 1):
         status = "Selesai" if tugas["selesai"] else "Belum"
         print(f"{i}. [{status}] {tugas['judul']}")
+        
+# bagian fairuz pengujian
+tambah_tugas("      ")
+tambah_tugas("Mengerjakan laporan praktikum")
+tambah_tugas("Push kode ke github")
+tampilkan_tugas()
+tandai_selesai(1)
+tampilkan_tugas()
